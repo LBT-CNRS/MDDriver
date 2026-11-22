@@ -9,7 +9,7 @@
 - Nicolas Ferey (Laboratoire Interdisciplinaire des Sciences du Numérique)
 - Olivier Delalande (Laboratoire de biochimie théorique [Paris])
 - Gilles Grasseau (IDRIS (Institut du développement et des ressources en informatique scientifique))
-- Alex Tek
+- Alex Tek (Laboratoire de biochimie théorique [Paris])
 
 Source headers date the original contributions: Marc Baaden 2007-8, Olivier Delalande 2008, Nicolas Ferey 2008, Gilles Grasseau 2007-8.
 
