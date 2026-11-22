@@ -1,0 +1,87 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "type": "SoftwareSourceCode",
+  "name": "MDDriver",
+  "description": "MDDriver is a library allowing a user to easily couple molecular visualisation tools with simulation code through a network. It allows to carry out interactive molecular dynamics, visualize simulation results and drive a simulation in interactive time.",
+  "codeRepository": "https://github.com/LBT-CNRS/MDDriver",
+  "license": "https://spdx.org/licenses/CECILL-C.html",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Marc",
+      "familyName": "Baaden",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Laboratoire de biochimie théorique [Paris]"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Xavier",
+      "familyName": "Martinez",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Laboratoire de biochimie théorique [Paris]"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Hubert",
+      "familyName": "Santuz",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Laboratoire de biochimie théorique [Paris]"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "André",
+      "familyName": "Lanrezac",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Laboratoire de biochimie théorique [Paris]"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Nicolas",
+      "familyName": "Ferey",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Laboratoire Interdisciplinaire des Sciences du Numérique"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Olivier",
+      "familyName": "Delalande",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Laboratoire de biochimie théorique [Paris]"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Gilles",
+      "familyName": "Grasseau",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "IDRIS (Institut du développement et des ressources en informatique scientifique)"
+      }
+    },
+    {
+      "@type": "Person",
+      "givenName": "Alex",
+      "familyName": "Tek"
+    }
+  ],
+  "programmingLanguage": [
+    "C",
+    "C++",
+    "CMake",
+    "Python",
+    "Shell"
+  ],
+  "version": "1.0",
+  "keywords": []
+}
