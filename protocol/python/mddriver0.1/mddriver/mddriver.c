@@ -196,6 +196,10 @@ static PyObject * mddriver_sendcurrentenergies(PyObject *self, PyObject *args)
 			}
 		const char * typestr=NULL;
 		typestr=PyUnicode_AsUTF8(enertype);
+		if (typestr == NULL)
+			{
+			return NULL;
+			}
 		if (strcmp(typestr, "tstep")==0)
 			{
 			if (!PyLong_Check(energy))
@@ -203,6 +207,10 @@ static PyObject * mddriver_sendcurrentenergies(PyObject *self, PyObject *args)
 				return NULL;
 				}
 			energies.tstep  = PyLong_AsLong(energy);
+			if (energies.tstep == -1 && PyErr_Occurred())
+				{
+				return NULL;
+				}
 			}
 
 		if (strcmp(typestr, "T")==0)
@@ -373,6 +381,12 @@ static PyObject * mddriver_sendforces(PyObject *self, PyObject *args)
 		forceatoms[i*3+1]=  PyFloat_AsDouble(PyTuple_GetItem(force, 1));
 		forceatoms[i*3+2]=  PyFloat_AsDouble(PyTuple_GetItem(force, 2));
 		forceatomsids[i]= PyLong_AsLong(id);
+		if (forceatomsids[i] == -1 && PyErr_Occurred())
+			{
+			free(forceatoms);
+			free(forceatomsids);
+			return NULL;
+			}
 		i++;
 		}
 	IIMD_send_forces(&nbforces , forceatomsids,  forceatoms);
