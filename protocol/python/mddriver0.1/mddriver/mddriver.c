@@ -190,19 +190,27 @@ static PyObject * mddriver_sendcurrentenergies(PyObject *self, PyObject *args)
 
 	while(PyDict_Next(energiesdict, &it, &enertype, &energy))
 		{
-		if (!PyString_Check(enertype))
+		if (!PyUnicode_Check(enertype))
 			{
 			return NULL;
 			}
-		char * typestr=NULL;
-		typestr=PyString_AsString(enertype);
+		const char * typestr=NULL;
+		typestr=PyUnicode_AsUTF8(enertype);
+		if (typestr == NULL)
+			{
+			return NULL;
+			}
 		if (strcmp(typestr, "tstep")==0)
 			{
-			if (!PyInt_Check(energy))
+			if (!PyLong_Check(energy))
 				{
 				return NULL;
 				}
-			energies.tstep  = PyInt_AsLong(energy);
+			energies.tstep  = PyLong_AsLong(energy);
+			if (energies.tstep == -1 && PyErr_Occurred())
+				{
+				return NULL;
+				}
 			}
 
 		if (strcmp(typestr, "T")==0)
@@ -364,7 +372,7 @@ static PyObject * mddriver_sendforces(PyObject *self, PyObject *args)
 			printf("Erreur");
 			return NULL;
 			}
-		if (!PyInt_Check(id))
+		if (!PyLong_Check(id))
 			{
 			printf("Erreur");
 			return NULL;
@@ -372,7 +380,13 @@ static PyObject * mddriver_sendforces(PyObject *self, PyObject *args)
 		forceatoms[i*3]  =  PyFloat_AsDouble(PyTuple_GetItem(force, 0));
 		forceatoms[i*3+1]=  PyFloat_AsDouble(PyTuple_GetItem(force, 1));
 		forceatoms[i*3+2]=  PyFloat_AsDouble(PyTuple_GetItem(force, 2));
-		forceatomsids[i]= PyInt_AsLong(id);
+		forceatomsids[i]= PyLong_AsLong(id);
+		if (forceatomsids[i] == -1 && PyErr_Occurred())
+			{
+			free(forceatoms);
+			free(forceatomsids);
+			return NULL;
+			}
 		i++;
 		}
 	IIMD_send_forces(&nbforces , forceatomsids,  forceatoms);
@@ -396,15 +410,15 @@ static PyObject * mddriver_getenergies(PyObject *self, PyObject *args)
 			return NULL;
 
 
-		PyDict_SetItem(dict, PyString_FromString("tstep"),PyInt_FromLong(energies->tstep));
-		PyDict_SetItem(dict, PyString_FromString("T"),PyFloat_FromDouble(energies->T));
-		PyDict_SetItem(dict, PyString_FromString("Etot"),PyFloat_FromDouble(energies->Etot));
-		PyDict_SetItem(dict, PyString_FromString("Epot"),PyFloat_FromDouble(energies->Epot));
-		PyDict_SetItem(dict, PyString_FromString("Evdw"),PyFloat_FromDouble(energies->Evdw));
-		PyDict_SetItem(dict, PyString_FromString("Eelec"),PyFloat_FromDouble(energies->Eelec));
-		PyDict_SetItem(dict, PyString_FromString("Eangle"),PyFloat_FromDouble(energies->Eangle));
-		PyDict_SetItem(dict, PyString_FromString("Edihe"),PyFloat_FromDouble(energies->Edihe));
-		PyDict_SetItem(dict, PyString_FromString("Eimpr"),PyFloat_FromDouble(energies->Eimpr));
+		PyDict_SetItem(dict, PyUnicode_FromString("tstep"),PyLong_FromLong(energies->tstep));
+		PyDict_SetItem(dict, PyUnicode_FromString("T"),PyFloat_FromDouble(energies->T));
+		PyDict_SetItem(dict, PyUnicode_FromString("Etot"),PyFloat_FromDouble(energies->Etot));
+		PyDict_SetItem(dict, PyUnicode_FromString("Epot"),PyFloat_FromDouble(energies->Epot));
+		PyDict_SetItem(dict, PyUnicode_FromString("Evdw"),PyFloat_FromDouble(energies->Evdw));
+		PyDict_SetItem(dict, PyUnicode_FromString("Eelec"),PyFloat_FromDouble(energies->Eelec));
+		PyDict_SetItem(dict, PyUnicode_FromString("Eangle"),PyFloat_FromDouble(energies->Eangle));
+		PyDict_SetItem(dict, PyUnicode_FromString("Edihe"),PyFloat_FromDouble(energies->Edihe));
+		PyDict_SetItem(dict, PyUnicode_FromString("Eimpr"),PyFloat_FromDouble(energies->Eimpr));
 		return  dict;
 		}
 	else
@@ -462,16 +476,21 @@ static PyMethodDef mddriver_methods[] = {
 };
 
 
-/* When Python imports a C module named 'X' it loads the module */
-/* then looks for a method named "init"+X and calls it.  Hence */
-/* for the module "mandelbrot" the initialization function is */
-/* "initmddriver".  The PyMODINIT_FUNC helps with portability */
-/* across operating systems and between C and C++ compilers */
+/* Python 3 imports a C module named 'X' by calling "PyInit_"+X, which must */
+/* create the module from a PyModuleDef structure and return it */
+
+static struct PyModuleDef mddriver_moduledef = {
+	PyModuleDef_HEAD_INIT,
+	"mddriver",           /* name of the module */
+	mddriver__doc__,      /* module documentation */
+	-1,                   /* size of per-interpreter state, -1 = global */
+	mddriver_methods,
+	NULL, NULL, NULL, NULL
+};
 
 PyMODINIT_FUNC
-initmddriver(void)
+PyInit_mddriver(void)
 {
 	printf("Importing MDDriver\n");
-	/* There have been several InitModule functions over time */
-	Py_InitModule3("mddriver", mddriver_methods,mddriver__doc__);
+	return PyModule_Create(&mddriver_moduledef);
 }
