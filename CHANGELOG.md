@@ -1,5 +1,7 @@
 **Dev**
 
+   - Ignore `IIMD_send_disconnect`, `IIMD_send_pause`, `IIMD_send_kill` and `IIMD_send_trate` with a warning instead of crashing when no connection is open
+
    - Improve custom data architecture:
      - Declare and add `MDDriver_sendCustomInt/Float` in UnityMol-MDDriver API 
      - Add `IMDCustomData` structure for custom data 

@@ -1272,6 +1272,12 @@ void  IIMD_send_custom_int ( const char * dataname, int *n_ints, int * data )
 
 void IIMD_send_disconnect()
 {
+	if (!sock)
+		{
+		fprintf( IMDlog ? IMDlog : stderr, "MDDriver >      No connection: ignoring %s\n", __FUNCTION__);
+		return;
+		}
+
 	if (IMDmsg >= 1)
 		fprintf( IMDlog, "MDDriver > ---- Entering in %s\n", __FUNCTION__);
 
@@ -1283,6 +1289,12 @@ void IIMD_send_disconnect()
 
 void IIMD_send_pause()
 {
+	if (!sock)
+		{
+		fprintf( IMDlog ? IMDlog : stderr, "MDDriver >      No connection: ignoring %s\n", __FUNCTION__);
+		return;
+		}
+
 	if (IMDmsg >= 1)
 		fprintf( IMDlog, "MDDriver > ---- Entering in %s\n", __FUNCTION__);
 	imd_pause( sock );
@@ -1292,6 +1304,12 @@ void IIMD_send_pause()
 
 void IIMD_send_kill()
 {
+	if (!sock)
+		{
+		fprintf( IMDlog ? IMDlog : stderr, "MDDriver >      No connection: ignoring %s\n", __FUNCTION__);
+		return;
+		}
+
 	if (IMDmsg >= 1)
 		fprintf( IMDlog, "MDDriver > ---- Entering in %s\n", __FUNCTION__);
 
@@ -1303,6 +1321,12 @@ void IIMD_send_kill()
 
 void IIMD_send_trate(imd_int32 *trate)
 {
+	if (!sock)
+		{
+		fprintf( IMDlog ? IMDlog : stderr, "MDDriver >      No connection: ignoring %s\n", __FUNCTION__);
+		return;
+		}
+
 	if (IMDmsg >= 1)
 		fprintf( IMDlog, "MDDriver > ---- Entering in %s\n", __FUNCTION__);
 
