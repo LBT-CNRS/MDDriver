@@ -1655,5 +1655,10 @@ void IIMD_terminate()
 		fprintf( IMDlog, "MDDriver > ---- Leaving     %s\n", __FUNCTION__);
 
 	if ( IMDlog != stderr )
+		{
 		fclose(IMDlog);
+		/* keep IMDlog valid: post-terminate logging (warnings, probe/treat
+		   entry logs) goes to stderr instead of a freed or NULL stream */
+		IMDlog = stderr;
+		}
 }
