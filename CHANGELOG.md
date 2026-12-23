@@ -1,5 +1,6 @@
 **Dev**
 
+   - Ignore `IIMD_send_disconnect`, `IIMD_send_pause`, `IIMD_send_kill` and `IIMD_send_trate` with a warning instead of crashing when no connection is open
    - Make the Python module compatible with Python 3: port its C extension to the Python 3 API, build it with setuptools (the `ext_modules` argument was misspelled so the extension was never built) and fix the package import; the module now requires Python 3
 
    - Improve custom data architecture:
