@@ -20,7 +20,7 @@ jobs:
       - name: Configure
         run: cmake -S . -B build
       - name: Build
-        run: cmake --build build
+        run: cmake --build build --config Release
 
       - name: Archive UnityMol Plugin library
         uses: actions/upload-artifact@v4
@@ -28,4 +28,4 @@ jobs:
           name: UnityMol-Plugin-${{ matrix.os }}
           path: |
             build/plugins/libUnity_MDDriver.*
-            build/plugins/Debug/Unity_MDDriver.dll
+            build/plugins/Release/Unity_MDDriver.dll
